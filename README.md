@@ -1,11 +1,13 @@
 # Em movimento — feed
 
-Experimento para ler o [RSS público de Em movimento](https://gaverio.substack.com/feed) a partir do GitHub Actions. O objetivo é gerar um JSON com título, descrição, data de publicação e URL de cada texto.
+O GitHub Actions lê o [RSS público de Em movimento](https://gaverio.substack.com/feed) e publica título, descrição, data e URL de cada texto em um JSON para o site Gavério Pesquisa.
 
-## Fase 0
+## Atualização
 
-O workflow **Verificar RSS de Em movimento** é executado manualmente. Ele faz uma consulta ao RSS e informa no resumo o status HTTP, os cabeçalhos `CF-Cache-Status` e `Age`, o número de textos válidos e o primeiro título. O teste não grava o JSON nem altera o repositório. A execução local com Node.js 22 ou superior usa `node scripts/fetch-feed.mjs`.
+O workflow **Verificar RSS de Em movimento** roda a cada 15 minutos e pode ser disparado manualmente. Cada execução consulta o RSS uma vez, com limite de 15 segundos. O resumo informa o status HTTP, os cabeçalhos CF-Cache-Status e Age, a quantidade de textos válidos e o primeiro título.
 
-## Consumo futuro
+Uma resposta HTTP 200 com pelo menos um texto válido pode atualizar a lista. Se os textos continuarem iguais, o JSON e sua data de coleta continuam iguais. Erros da origem ou um feed vazio preservam a última lista e são relatados no resumo.
 
-Após a validação dos testes, o JSON poderá ser consumido pelo site Gavério Pesquisa no endereço bruto do arquivo `em-movimento-feed.json` na branch `main`. Cada atualização válida corresponderá à lista atual do RSS, incluindo entradas novas e omitindo textos removidos. Se a consulta falhar ou não houver nenhum texto válido, a versão anterior será preservada. O agendamento e o consumo pelo site ainda não fazem parte do teste.
+## Consumo
+
+O site consulta [em-movimento-feed.json](https://raw.githubusercontent.com/G-405/em-movimento-feed/main/em-movimento-feed.json). A lista corresponde ao RSS na última mudança registrada, incluindo os posts novos e omitindo os posts removidos. O primeiro JSON só fica disponível depois da primeira execução bem-sucedida que registrar a lista.

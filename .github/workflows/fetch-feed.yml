@@ -1,13 +1,21 @@
 name: Verificar RSS de Em movimento
 
 on:
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: em-movimento-feed-main
+  cancel-in-progress: false
 
 jobs:
   verificar:
+    if: github.repository == 'G-405/em-movimento-feed' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -15,5 +23,25 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Fazer uma consulta ao RSS
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Atualizar a lista a partir de uma consulta ao RSS
         run: node scripts/fetch-feed.mjs
+      - name: Publicar a lista se tiver mudado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -f em-movimento-feed.json || exit 0
+          git add -- em-movimento-feed.json
+          if git diff --cached --quiet -- em-movimento-feed.json; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Atualiza feed de Em movimento' -- em-movimento-feed.json
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+              push origin HEAD:refs/heads/main
