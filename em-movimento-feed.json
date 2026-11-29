@@ -1,14 +1,8 @@
 {
   "source": "https://gaverio.substack.com/feed",
-  "fetchedAt": "2026-11-29T04:09:53.912Z",
+  "fetchedAt": "2026-11-29T04:21:50.283Z",
   "sourceStatus": 200,
   "posts": [
-    {
-      "url": "https://gaverio.substack.com/p/teste",
-      "title": "Teste.",
-      "description": "Teste dois.",
-      "published": "2026-11-29T04:09:24.000Z"
-    },
     {
       "url": "https://gaverio.substack.com/p/o-que-esta-em-jogo-quando-avaliamos",
       "title": "O que está em jogo quando avaliamos o que um corpo consegue fazer?",
