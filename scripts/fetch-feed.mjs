@@ -41,7 +41,7 @@ export async function inspectFeed(request = globalThis.fetch) {
   const signal = AbortSignal.timeout(15_000);
   let xml;
   try {
-    const response = await request(source, {
+    const response = await request(`${source}?gh=${Date.now()}`, {
       headers: {
         'User-Agent': 'GaverioPesquisa-Feed/1.0 (+https://www.gaveriopesquisa.com.br)',
         Accept: 'application/rss+xml, application/xml',
