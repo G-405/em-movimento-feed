@@ -1,0 +1,19 @@
+{
+  "source": "https://gaverio.substack.com/feed",
+  "fetchedAt": "2026-11-29T02:27:02.899Z",
+  "sourceStatus": 200,
+  "posts": [
+    {
+      "url": "https://gaverio.substack.com/p/teste-de-sincronizacao-de-em-movimento",
+      "title": "Teste de sincronização de Em movimento",
+      "description": "Verificação temporária do RSS",
+      "published": "2026-11-29T00:51:47.000Z"
+    },
+    {
+      "url": "https://gaverio.substack.com/p/o-que-esta-em-jogo-quando-avaliamos",
+      "title": "O que está em jogo quando avaliamos o que um corpo consegue fazer?",
+      "description": "A funcionalidade como dispositivo: classificações internacionais, práticas clínicas e políticas públicas no Brasil",
+      "published": "2026-11-28T19:02:38.000Z"
+    }
+  ]
+}
