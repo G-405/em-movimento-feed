@@ -134,6 +134,10 @@ export function formatSummary({status, cacheStatus, age, snapshot, problem}, cha
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const result = await inspectFeed();
   const changed = result.snapshot ? await writeSnapshot(result.snapshot) : false;
+  // Only attest the checked-out commit when the RSS actually matched its JSON.
+  if (process.env.GITHUB_OUTPUT && result.snapshot && !changed) {
+    await appendFile(process.env.GITHUB_OUTPUT, 'matched=true\n', 'utf8');
+  }
   const summary = formatSummary(result, changed);
   if (process.env.GITHUB_STEP_SUMMARY) {
     await appendFile(process.env.GITHUB_STEP_SUMMARY, summary, 'utf8');

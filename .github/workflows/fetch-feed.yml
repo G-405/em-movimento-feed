@@ -29,7 +29,11 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - name: Atualizar a lista a partir de uma consulta ao RSS
+        id: rss
         run: node scripts/fetch-feed.mjs
+      - name: RSS matches checkout v1
+        if: steps.rss.outputs.matched == 'true'
+        run: echo "RSS confirmado sem alterações"
       - name: Publicar a lista se tiver mudado
         env:
           GH_TOKEN: ${{ github.token }}
